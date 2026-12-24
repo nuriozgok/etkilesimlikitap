@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etkileşimli PDF Kitap Editörü</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Etkileşimli PDF Kitap Editörü</h1>
+  <p>PDF yükleyin, sayfada alan çizin, büyütme veya bağlantı ekleyin.</p>
+</header>
+<main>
+  <section class="toolbar">
+    <label class="file">PDF seç <input id="pdfFile" type="file" accept="application/pdf"></label>
+    <button id="prev">◀ Önceki</button>
+    <span id="pageInfo">Sayfa: - / -</span>
+    <button id="next">Sonraki ▶</button>
+    <label>Alan türü
+      <select id="kind">
+        <option value="zoom">Çift tıkla büyüt / küçült</option>
+        <option value="video">Video bağlantısı</option>
+        <option value="audio">Ses dosyası / bağlantısı</option>
+        <option value="activity">Etkinlik / test bağlantısı</option>
+        <option value="link">Web bağlantısı</option>
+      </select>
+    </label>
+    <input id="target" type="url" placeholder="Bağlantı (video / ses / etkinlik)">
+    <button id="save">Alanları JSON kaydet</button>
+    <label class="file secondary">JSON yükle <input id="jsonFile" type="file" accept="application/json"></label>
+  </section>
+
+  <p class="help" id="help">Düzenleme: PDF üzerinde fareyle sürükleyerek bir alan çizin. Alanı seçip silebilirsiniz. Öğrenci görünümünde alanlara çift tıklanır.</p>
+  <section class="stage-wrap">
+    <div id="stage" aria-label="PDF sayfası">
+      <canvas id="pdfCanvas"></canvas>
+      <div id="overlay"></div>
+    </div>
+  </section>
+  <section class="bottom">
+    <button id="delete" class="danger">Seçili alanı sil</button>
+    <button id="clearZoom">Büyütmeyi kapat</button>
+    <span id="status">Önce bir PDF yükleyin.</span>
+  </section>
+  <section class="instructions">
+    <h2>Kullanım</h2>
+    <ol>
+      <li>PDF seç düğmesiyle dosyanızı yükleyin.</li>
+      <li>Alan türünü seçin. Video, ses ve etkinlik için bağlantı alanına URL girin.</li>
+      <li>PDF üzerinde fareyle sürükleyerek tıklanabilir dikdörtgen alan oluşturun.</li>
+      <li>Alanları JSON olarak kaydedin. Sonra aynı PDF ve JSON'u tekrar yükleyebilirsiniz.</li>
+      <li>Öğrenci kullanımında “Öğrenci görünümü” düğmesine basın. Büyütme alanına çift tıklayın; tekrar çift tıklayınca eski görünüme dönün.</li>
+    </ol>
+    <p><strong>Not:</strong> Bu başlangıç sürümü PDF'yi değiştirmez; etkileşim alanlarını ayrı JSON dosyasında saklar. PDF ve JSON birlikte tutulmalıdır. PDF.js kütüphanesi CDN'den yüklendiği için ilk kullanımda internet gerekir.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
